@@ -1,0 +1,75 @@
+name: Build RPM
+
+on:
+  push:
+    tags:
+      - '[0-9]*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    container:
+      image: registry.fedoraproject.org/fedora:45
+
+    steps:
+      - name: Install build tools
+        run: dnf -y install git rpm-build tar gzip
+
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Build RPM
+        shell: bash
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+          VERSION=$(rpmspec -q --srpm --qf '%{version}' mydns-toolkit.spec)
+
+          git archive \
+            --format=tar.gz \
+            --prefix="mydns-toolkit-${VERSION}/" \
+            -o "/tmp/mydns-toolkit-${VERSION}.tar.gz" \
+            HEAD
+
+          rpmbuild -ta --clean "/tmp/mydns-toolkit-${VERSION}.tar.gz"
+
+          mkdir -p dist
+          find "$HOME/rpmbuild/RPMS" "$HOME/rpmbuild/SRPMS" \
+            -type f -name '*.rpm' -exec cp {} dist/ \;
+
+      - name: Upload RPM
+        uses: actions/upload-artifact@v7
+        with:
+          name: rpm
+          path: dist/*.rpm
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: build
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download RPM
+        uses: actions/download-artifact@v7
+        with:
+          name: rpm
+          path: dist
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            dist/*.rpm \
+            --verify-tag \
+            --generate-notes

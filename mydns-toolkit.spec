@@ -24,9 +24,6 @@ chmod 0755 %{buildroot}/usr/libexec/mydns-toolkit/*.sh
 mkdir -p %{buildroot}/usr/lib/systemd/system
 cp mydns-notify-ip.service mydns-notify-ip.timer %{buildroot}/usr/lib/systemd/system/
 
-mkdir -p %{buildroot}/usr/lib/systemd/system
-cp mydns-notify-ip.service mydns-notify-ip.timer %{buildroot}/usr/lib/systemd/system/
-
 %files
 /usr/libexec/mydns-toolkit/delete.sh
 /usr/libexec/mydns-toolkit/notify.sh
