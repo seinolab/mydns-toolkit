@@ -1,5 +1,5 @@
 Name:           mydns-toolkit
-Version:        1.0
+Version:        1.1
 Release:        1%{?dist}
 Summary:        Toolkit scripts and systemd units for MyDNS
 
@@ -32,5 +32,8 @@ cp mydns-notify-ip.service mydns-notify-ip.timer %{buildroot}/usr/lib/systemd/sy
 /usr/lib/systemd/system/mydns-notify-ip.timer
 
 %changelog
-* Thu Jun 26 2025 seinolab - 1.0-1
+* Thu Jun 26 2025 Takahiro Seino - 1.0-1
 - Initial RPM release
+
+* Sun Dec 13 2026 Takahiro Seino - 1.1-1
+- Add GitHub Actions workflow for RPM builds
