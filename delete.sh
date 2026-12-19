@@ -9,4 +9,4 @@ AUTH=$(tr -d '\n' < /root/.mydns | base64)
 | xargs curl -X POST -d @- -H "Authorization: Basic ${AUTH}" -s -i ${URL} \
 | head -1 \
 | sed -e "s/^/DELETE ${CERTBOT_DOMAIN} - /" \
-| logger -t MyDNS
+| logger -t MyDNS -p daemon.notice

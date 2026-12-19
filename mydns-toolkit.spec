@@ -1,5 +1,5 @@
 Name:           mydns-toolkit
-Version:        1.1
+Version:        1.2
 Release:        1%{?dist}
 Summary:        Toolkit scripts and systemd units for MyDNS
 
@@ -37,3 +37,8 @@ cp mydns-notify-ip.service mydns-notify-ip.timer %{buildroot}/usr/lib/systemd/sy
 
 * Sun Dec 13 2026 Takahiro Seino - 1.1-1
 - Add GitHub Actions workflow for RPM builds
+
+* Sat Dec 19 2026 Takahiro Seino - 1.2-1
+- Set the log severity in notify.sh based on the HTTP response
+  status: notice for 2xx, err for 4xx and 5xx, and warning otherwise.
+  Log DNS registration and deletion results at notice level.

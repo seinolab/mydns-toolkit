@@ -8,26 +8,26 @@ Let's Encrypt でワイルドカード証明書を取得する処理を自動化
 
 ## インストール
 
-RPM からインストールする場合は、以下のようにします。Fedora 42 用に見えますが、他のディストリビューションでも大体使えると思います。
+RPM からインストールする場合は、以下のようにします。Fedora 45 用に見えますが、他のディストリビューションでも大体使えると思います。
 
 ```
-# sudo dnf install https://github.com/seinolab/mydns-toolkit/releases/download/1.0/mydns-toolkit-1.0-1.fc42.noarch.rpm
+# sudo dnf install https://github.com/seinolab/mydns-toolkit/releases/download/1.2/mydns-toolkit-1.2-1.fc45.noarch.rpm
 ```
 
 RPM をソースから作る場合は，以下のようにします。
 
 ```
 $ sudo dnf install rpm-build
-$ curl -sL https://github.com/seinolab/mydns-toolkit/archive/refs/tags/1.0.tar.gz -o mydns-toolkit-1.0.tar.gz
-$ rpmbuild -tb --clean mydns-toolkit-1.0.tar.gz
+$ curl -sL https://github.com/seinolab/mydns-toolkit/archive/refs/tags/1.2.tar.gz -o mydns-toolkit-1.2.tar.gz
+$ rpmbuild -tb --clean mydns-toolkit-1.2.tar.gz
 ```
 
-ビルドに成功すると `~/rpmbuild/RPMS/noarch/` に出力されるので、そのファイルをインストールします。`fc42` の部分は各自ご使用中のディストリビューションを表す文字列に置き換えて解釈してください。
+ビルドに成功すると `~/rpmbuild/RPMS/noarch/` に出力されるので、そのファイルをインストールします。`fc45` の部分は各自ご使用中のディストリビューションを表す文字列に置き換えて解釈してください。
 
 ```
 $ ls ~/rpmbuild/RPMS/noarch/
-mydns-toolkit-1.0-1.fc42.noarch.rpm
-$ sudo dnf install ~/rpmbuild/RPMS/noarch/mydns-toolkit-1.0-1.fc42.noarch.rpm
+mydns-toolkit-1.2-1.fc45.noarch.rpm
+$ sudo dnf install ~/rpmbuild/RPMS/noarch/mydns-toolkit-1.2-1.fc45.noarch.rpm
 ```
 
 このパッケージでインストールされるのは、以下のファイルです。
@@ -55,10 +55,10 @@ mydns999999:password
 
 ```
 $ sudo certbot certonly --dry-run --manual --preferred-challenges dns \
-		--manual-auth-hook　'/usr/libexec/mydns-toolkit/regist.sh' \
-		--manual-cleanup-hook '/usr/libexec/mydns-toolkit/delete.sh' \
-		--domain example.com --domain '*.example.com' \
-		--server https://acme-v02.api.letsencrypt.org/directory
+                --manual-auth-hook　'/usr/libexec/mydns-toolkit/regist.sh' \
+                --manual-cleanup-hook '/usr/libexec/mydns-toolkit/delete.sh' \
+                --domain example.com --domain '*.example.com' \
+                --server https://acme-v02.api.letsencrypt.org/directory
 ```
 
 動作確認のために、`regist.sh` と `delete.sh` は以下のようなログを出力します。
@@ -99,13 +99,13 @@ $ sudo systemctl start mydns-notify-ip.timer
 $ sudo systemctl enable mydns-notify-ip.timer
 ```
 
-動作確認のために、`notify.sh` は以下のようなログを出力します。
+動作確認のために、`notify.sh` は以下のようなログを出力します。ログレベルは notice です。
 
 ```
 Jul 14 06:12:34 hostname MyDNS[999]: https://ipv4.mydns.jp/login.html - HTTP/1.1 200 OK
 ```
 
-エラーになった場合は、以下のようなログを出力します。
+エラーになった場合は、以下のようなログを出力します。ログレベルは error です。
 
 ```
 Jul 14 06:12:34 hostname MyDNS[999]: https://ipv4.mydns.jp/login.html - curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL in connection to ipv4.mydns.jp:443
